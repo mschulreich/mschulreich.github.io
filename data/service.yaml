@@ -22,9 +22,12 @@ refereeing:
     - Astronomy & Astrophysics
     - Monthly Notices of the Royal Astronomical Society
     - Astrophysics and Space Science
+  # further review work, one sentence each: "Reviewer of <text> (since <since>)."
+  other:
+    - { text: 'high-performance computing time proposals for the [NHR Alliance](https://www.nhr-verein.de)', since: 2026 }
 
 # professional memberships (from CV), newest first
 memberships:
-  - { name: International Astronomical Union, short: IAU, since: 2022 }
-  - { name: European Astronomical Society, short: EAS, since: 2019 }
-  - { name: Astronomische Gesellschaft, short: AG, since: 2008 }
+  - { name: International Astronomical Union, short: IAU, since: 2022, url: "https://iau.org/Profile?ID=36543" }   # IAU member profile
+  - { name: European Astronomical Society, short: EAS, since: 2019, url: "https://eas.unige.ch/" }
+  - { name: Astronomische Gesellschaft, short: AG, since: 2008, url: "https://www.astronomische-gesellschaft.de/en" }
