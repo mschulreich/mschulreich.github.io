@@ -1,0 +1,29 @@
+{{/* Light/dark mode: every visit starts in the visitor's OS mode. The toggle only switches to the
+     opposite for the rest of the visit (sessionStorage, per browser tab), instead of HugoBlox's
+     permanent choice in localStorage. If the OS mode changes meanwhile, the site follows it again. */}}
+<script>
+(function () {
+  var root = document.documentElement, KEY = 'mms-theme-flip';
+  var mq = window.matchMedia('(prefers-color-scheme: dark)');
+  function flipped() { try { return sessionStorage.getItem(KEY) === '1'; } catch (e) { return false; } }
+  function setFlip(on) { try { on ? sessionStorage.setItem(KEY, '1') : sessionStorage.removeItem(KEY); } catch (e) {} }
+  try { localStorage.removeItem('wc-color-theme'); } catch (e) {}   // drop choices saved by the old toggle
+  function apply() {
+    var dark = mq.matches !== flipped();
+    root.classList.toggle('dark', dark);
+    root.style.colorScheme = dark ? 'dark' : 'light';
+    document.querySelectorAll('.theme-toggle').forEach(function (b) { b.dataset.theme = dark ? 'dark' : 'light'; });
+  }
+  apply();
+  // runs before HugoBlox's own toggle handler and stops it
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.theme-toggle');
+    if (!b) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    setFlip(!flipped()); apply();
+    document.dispatchEvent(new CustomEvent('hbThemeChange', { detail: { isDarkTheme: function () { return root.classList.contains('dark'); } } }));
+  }, true);
+  mq.addEventListener('change', function () { setFlip(false); apply(); });
+  document.addEventListener('DOMContentLoaded', function () { setTimeout(apply, 0); });
+})();
+</script>
