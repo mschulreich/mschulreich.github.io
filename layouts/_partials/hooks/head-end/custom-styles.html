@@ -4,7 +4,7 @@
 <style>
   /* Content width shared by navbar, hero text and the blocks below
      (HugoBlox blocks use max-w-7xl = 80rem with 1rem side padding) */
-  :root { --site-max: 80rem; --site-pad: 1rem; }
+  :root { --site-max: 80rem; --site-pad: clamp(1.25rem, 3vw, 2rem); }   /* side margin: 20 px on phones, growing to 32 px (was 1rem) */
 
   /* ── Navbar ───────────────────────────────────────────────── */
   #site-header.header { padding-inline: var(--site-pad); transition: background-color .3s ease, box-shadow .3s ease, color .3s ease; }
