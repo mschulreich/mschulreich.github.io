@@ -9,7 +9,10 @@
       var m = atob(a.getAttribute('data-m'));
       if (mailInterim && new Date() < mailInterim.until) m = mailInterim.m;
       a.href = 'mailto:' + m;
-      if (a.hasAttribute('data-show')) a.textContent = m;
+      if (a.hasAttribute('data-show')) {   // may wrap only after the @, never at a hyphen or dot
+        var i = m.indexOf('@'), mk = function (t) { var s = document.createElement('span'); s.className = 'nowrap'; s.textContent = t; return s; };
+        a.replaceChildren(mk(m.slice(0, i + 1)), document.createElement('wbr'), mk(m.slice(i + 1)));
+      }
     } catch (e) {}
   });
   /* copyright year: the build year is in the HTML; show the current year even if the site was not rebuilt */

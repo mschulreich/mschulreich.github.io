@@ -342,7 +342,8 @@
 
   /* ── Contact ── */
   .contact-grid { display: grid; gap: 2rem; grid-template-columns: 1fr; align-items: start; }
-  @media (min-width: 1024px) { .contact-grid { grid-template-columns: 5fr 3fr 4fr; } }
+  /* same three columns as the videos under Watch just above */
+  @media (min-width: 1024px) { .contact-grid { grid-template-columns: repeat(3, 1fr); } }
   .contact-grid .sec-intro { margin: 0 0 1rem; }
   .contact-email a { font-size: 1.3rem; font-weight: 600; color: var(--link); }
   html.dark .contact-email a { color: var(--link); }
