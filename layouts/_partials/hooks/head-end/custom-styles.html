@@ -82,6 +82,12 @@
     #nav-menu > li { margin: 0 !important; }
     #nav-menu > li > .nav-link { padding-inline: 0; }
   }
+  /* phone menu: same space above and below the list; words with a dropdown arrow on the same
+     centre line as the others (an invisible spacer as wide as the arrow on their left) */
+  @media (max-width: 1023px) {
+    #nav-menu { padding-bottom: 0 !important; margin-top: .25rem; }
+    #nav-menu > li.nav-dropdown > .nav-link::before { content: ""; display: inline-block; width: 1rem; }
+  }
 
   /* dropdown: same frosted glass as the scrolled navbar */
   .nav-dropdown-list {
