@@ -10,6 +10,9 @@
   #site-header.header { padding-inline: var(--site-pad); transition: background-color .3s ease, box-shadow .3s ease, color .3s ease; }
   #site-header .navbar { max-width: var(--site-max); margin-inline: auto; padding-inline: 0; }
   .navbar-brand svg { height: 2.1rem; width: auto; }
+  /* slimmer bar (was 77 px on desktop, 58 px on phones): less padding above and below */
+  #site-header.header { padding-block: .5rem; }
+  @media (min-width: 1024px) { #nav-menu > li > .nav-link { padding-block: .5rem; } }
   /* frosted glass: semi-transparent header colour + blur of what scrolls underneath.
      The effect sits on a ::before layer instead of the header itself: an element with backdrop-filter
      becomes the "backdrop root" for its descendants, so the dropdowns inside it could only blur the
