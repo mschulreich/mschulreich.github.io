@@ -32,9 +32,9 @@
   /* anchor jumps: HugoBlox already sets html { scroll-padding-top: <navbar height> },
      so the section heading sits one section padding (48 px) below the navbar, the same
      white space as above the heading of the Talks/Publications pages. */
-  body:has(#splash) section[id] { scroll-margin-top: 0; }      /* heading lands 48 px below the menu bar, as on the subpages */
-  body:has(#splash) section#about { scroll-margin-top: -2rem; } /* About has 80 px top padding */
-  body:has(#splash) .sec-subheading[id] { scroll-margin-top: 3rem; } /* jump targets inside a section (e.g. #supervision): also 48 px */
+  body:has(#splash) section[id] { scroll-margin-top: -1rem; }  /* heading lands 32 px below the menu bar */
+  body:has(#splash) section#about { scroll-margin-top: -3rem; } /* About has 80 px top padding */
+  body:has(#splash) .sec-subheading[id] { scroll-margin-top: 2rem; } /* jump targets inside a section (e.g. #supervision): also 32 px */
   body:has(#splash) .page-header:not(.is-scrolled) #site-header:not(:has(#nav-toggle:checked))::before { opacity: 0; }
   body:has(#splash) .page-header:not(.is-scrolled) #site-header:not(:has(#nav-toggle:checked)) {
     background-color: transparent;
@@ -90,6 +90,7 @@
   @media (max-width: 1023px) {
     #nav-menu { padding-bottom: 0 !important; margin-top: .25rem; }
     #nav-menu > li.nav-dropdown > .nav-link::before { content: ""; display: inline-block; width: 1rem; }
+    #nav-menu > li > .nav-link { padding-block: .6rem; }   /* 48 px per item: compact, still an easy tap target */
   }
 
   /* dropdown: same frosted glass as the scrolled navbar */
