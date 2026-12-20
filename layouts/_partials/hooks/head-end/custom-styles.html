@@ -35,6 +35,11 @@
   body:has(#splash) section[id] { scroll-margin-top: -1rem; }  /* heading lands 32 px below the menu bar */
   body:has(#splash) section#about { scroll-margin-top: -3rem; } /* About has 80 px top padding */
   body:has(#splash) .sec-subheading[id] { scroll-margin-top: 2rem; } /* jump targets inside a section (e.g. #supervision): also 32 px */
+  /* subpages start like the jump targets: first heading 32 px below the menu bar.
+     List pages (Publications, Talks): HugoBlox sets the section padding inline, hence !important;
+     the ORION header (.prj-hero) is left as it is. Paper, 3D scene and 404 pages: .page-body margin. */
+  #top:not(:has(#splash)) .page-body > section.hbb-section:first-of-type:not(:has(.prj-hero)) { padding-top: 2rem !important; }
+  .page-body:has(main.pub-page) { margin-top: .5rem; }
   body:has(#splash) .page-header:not(.is-scrolled) #site-header:not(:has(#nav-toggle:checked))::before { opacity: 0; }
   body:has(#splash) .page-header:not(.is-scrolled) #site-header:not(:has(#nav-toggle:checked)) {
     background-color: transparent;
