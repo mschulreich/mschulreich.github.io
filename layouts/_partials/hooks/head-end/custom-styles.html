@@ -40,6 +40,7 @@
      the ORION header (.prj-hero) is left as it is. Paper, 3D scene and 404 pages: .page-body margin. */
   #top:not(:has(#splash)) .page-body > section.hbb-section:first-of-type:not(:has(.prj-hero)) { padding-top: 2rem !important; }
   .page-body:has(main.pub-page) { margin-top: .5rem; }
+  main.pub-page > .mt-4.mb-16 { margin-bottom: 2rem; }   /* paper pages: 32 px from the links to the image/abstract (was 64) */
   body:has(#splash) .page-header:not(.is-scrolled) #site-header:not(:has(#nav-toggle:checked))::before { opacity: 0; }
   body:has(#splash) .page-header:not(.is-scrolled) #site-header:not(:has(#nav-toggle:checked)) {
     background-color: transparent;
@@ -371,9 +372,9 @@
 
   /* ══ Project page (ORION) ══ */
   .prj-hero { background: radial-gradient(120% 140% at 15% 0%, #3b1a7a 0%, #1c0c44 45%, #0d0624 100%); color: #fff; }
-  .prj-hero-inner { max-width: var(--site-max); margin-inline: auto; padding: 4rem var(--site-pad) 4.5rem; box-sizing: content-box;
+  .prj-hero-inner { max-width: var(--site-max); margin-inline: auto; padding: 2.5rem var(--site-pad) 3rem; box-sizing: content-box;
     display: grid; gap: 2.5rem; align-items: center; grid-template-columns: 1fr; }
-  @media (min-width: 900px) { .prj-hero-inner { grid-template-columns: minmax(0, 26rem) 1fr; gap: 4rem; padding-block: 5rem 5.5rem; } }
+  @media (min-width: 900px) { .prj-hero-inner { grid-template-columns: minmax(0, 26rem) 1fr; gap: 4rem; padding-block: 3.5rem 4rem; } }   /* bottom 8 px more: room for the logo glow */
   .prj-hero-logo { width: 100%; max-width: 26rem; height: auto; border-radius: 1.5rem; box-shadow: 0 30px 70px -20px rgba(140, 80, 255, .55); }
   .prj-eyebrow { margin: 0 0 .5rem; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; color: #d8c4ff; }
   .prj-title { margin: 0; font-size: clamp(3rem, 7vw, 5rem); line-height: 1; font-weight: 700; color: #fff; letter-spacing: .02em; }
