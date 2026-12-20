@@ -32,8 +32,8 @@
   /* anchor jumps: HugoBlox already sets html { scroll-padding-top: <navbar height> },
      so the section heading sits one section padding (48 px) below the navbar, the same
      white space as above the heading of the Talks/Publications pages. */
-  body:has(#splash) section[id] { scroll-margin-top: -1rem; }  /* heading lands 32 px below the menu bar */
-  body:has(#splash) section#about { scroll-margin-top: -3rem; } /* About has 80 px top padding */
+  body:has(#splash) section[id] { scroll-margin-top: 0; }  /* heading lands 32 px below the menu bar */
+  body:has(#splash) section#about { scroll-margin-top: -2rem; } /* About has 64 px top padding */
   body:has(#splash) .sec-subheading[id] { scroll-margin-top: 2rem; } /* jump targets inside a section (e.g. #supervision): also 32 px */
   /* subpages start like the jump targets: first heading 32 px below the menu bar.
      List pages (Publications, Talks): HugoBlox sets the section padding inline, hence !important;
@@ -181,7 +181,7 @@
   }
 
   /* ── About block ──────────────────────────────────────────── */
-  #about { padding-block: 5rem 3rem; }
+  #about { padding-block: 4rem 2rem; }   /* spacing grid: 64 px above main headings, 32 px above subheadings */
   #about .about-wrap { max-width: var(--site-max); margin-inline: auto; padding-inline: var(--site-pad); box-sizing: content-box; }
   #about .about-heading {
     font-size: clamp(1.9rem, 3vw, 2.25rem); line-height: 1.2; font-weight: 700; margin: 0 0 2.5rem;
@@ -204,8 +204,8 @@
     #about .about-intro { grid-template-columns: 7fr 5fr; gap: 4rem; }
     #about .about-photo img { max-height: 34rem; object-fit: cover; }
   }
-  #about .about-interests { margin-top: 3.5rem; }
-  #about .about-tools { margin-top: 2.5rem; }
+  #about .about-interests { margin-top: 2rem; }
+  #about .about-tools { margin-top: 2rem; }
   #about .about-tools-list { margin: 0; display: grid; gap: 1rem 2.5rem; grid-template-columns: 1fr; }
   @media (min-width: 768px) { #about .about-tools-list { grid-template-columns: repeat(2, 1fr); } }
   @media (min-width: 1024px) { #about .about-tools-list { grid-template-columns: repeat(var(--tool-cols, 3), 1fr); } }
@@ -217,7 +217,7 @@
     background: rgba(0,0,0,.05); border: 1px solid rgba(0,0,0,.08);   /* gray, not violet: not clickable */
   }
   .dark #about .about-chips li { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.1); }
-  #about .about-cv { margin-top: 4.5rem; }
+  #about .about-cv { margin-top: 2rem; }   /* Positions/Education: 32 px like the other subheadings */
 
   /* Positions | Education side by side on desktop (embedded resume-experience block) */
   @media (min-width: 1024px) {
@@ -226,7 +226,7 @@
   }
 
   /* ── Selected publications (pubcards block) ─────────────────── */
-  #publications { padding-block: 3rem 5rem; }
+  #publications { padding-block: 2rem; }   /* 64 px between sections as everywhere */
   #publications .pubcards-wrap { max-width: var(--site-max); margin-inline: auto; padding-inline: var(--site-pad); box-sizing: content-box; }
   #publications .pubcards-heading { font-size: clamp(1.9rem, 3vw, 2.25rem); line-height: 1.2; font-weight: 700; margin: 0 0 2.5rem; }
   .pubcards-grid { display: grid; gap: 2rem; grid-template-columns: 1fr; }
@@ -267,10 +267,10 @@
 
   /* ══ Generic section layout for the custom blocks (projects, talks, teaching, outreach, contact, project page) ══ */
   .sec-wrap { max-width: var(--site-max); margin-inline: auto; padding-inline: var(--site-pad); box-sizing: content-box; }
-  #projects, #talks, #service, #teaching, #outreach, #contact { padding-block: 3rem; }
-  #contact { padding-bottom: 5rem; }
+  #projects, #talks, #service, #teaching, #outreach, #contact { padding-block: 2rem; }
+  #contact { padding-bottom: 4rem; }
   .sec-heading { font-size: clamp(1.9rem, 3vw, 2.25rem); line-height: 1.2; font-weight: 700; margin: 0 0 2rem; }
-  .sec-subheading { font-size: 1.5rem; line-height: 1.3; font-weight: 700; margin: 2.5rem 0 1rem; }
+  .sec-subheading { font-size: 1.5rem; line-height: 1.3; font-weight: 700; margin: 2rem 0 1rem; }
   .sec-count { font-size: .9rem; font-weight: 500; opacity: .55; margin-left: .35rem; }
   .sec-intro { margin: -1rem 0 2rem; font-size: 1.05rem; opacity: .85; } /* full width: the intros are one line long; limit again if one grows to several lines */
   .sec-intro a, .prj-prose a, .out-desc a { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
@@ -339,7 +339,7 @@
   .out-desc { margin: 0; line-height: 1.65; opacity: .85; }
   .out-photo { margin: 0; }
   .out-photo img { width: 100%; height: auto; border-radius: 1rem; display: block; box-shadow: 0 20px 40px -18px rgba(0,0,0,.45); }
-  .out-media-heading { margin: 3.5rem 0 1.5rem; font-size: 1.35rem; font-weight: 700; }
+  .out-media-heading { margin: 2rem 0 1.5rem; font-size: 1.35rem; font-weight: 700; }
   .out-media { display: grid; gap: 2rem; }
   @media (min-width: 768px) { .out-media { grid-template-columns: repeat(3, 1fr); } }
   .out-card { margin: 0; }
@@ -389,8 +389,8 @@
   .prj-links a:hover { background: #fff; color: #1c0c44; }
   .prj-links--dark a { color: var(--link); border-color: currentColor; background: transparent; } /* violet outline pills, like "All talks" */
   .prj-body { padding-block: 1rem 4rem; }
-  .prj-section { padding-top: 3.5rem; }
-  .prj-section + .prj-section:not(.prj-funding) { padding-top: 3rem; } /* between sections: 48 px as on all other pages */
+  .prj-section { padding-top: 3rem; }   /* banner -> first heading: 64 px */
+  .prj-section + .prj-section:not(.prj-funding) { padding-top: 4rem; } /* between sections: 64 px as on all other pages */
   .prj-section.prj-funding { margin-top: 3rem; }                          /* FWF box: same distance, its own even padding */
   .prj-prose { font-size: 1.1rem; line-height: 1.8; max-width: 50rem; }
   .prj-prose p { margin: 0 0 1.1em; }
