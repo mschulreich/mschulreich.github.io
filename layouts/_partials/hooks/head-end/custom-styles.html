@@ -88,10 +88,10 @@
   /* phone menu: same space above and below the list; words with a dropdown arrow on the same
      centre line as the others (an invisible spacer as wide as the arrow on their left) */
   @media (max-width: 1023px) {
-    #nav-menu { padding-bottom: 0 !important; margin-top: .25rem; }
+    #nav-menu { padding-bottom: 0 !important; margin-top: 1rem; }   /* same visible space above About as between the items and below Contact */
     #nav-menu > li.nav-dropdown > .nav-link::before { content: ""; display: inline-block; width: 1rem; }
     #nav-menu > li > .nav-link { padding-block: .6rem; }   /* 48 px per item: compact, still an easy tap target */
-    #site-header.header { padding-block: 13.5px; }   /* test: bar as high as on desktop (61 px; was 50) */
+    #site-header.header { padding-block: 13.5px; }   /* bar as high as on desktop (61 px) */
   }
 
   /* dropdown: same frosted glass as the scrolled navbar */
