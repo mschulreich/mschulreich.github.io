@@ -243,9 +243,10 @@
   .dark .prj-dome { box-shadow: 0 30px 60px -25px rgba(76,29,149,.75); }   /* violet-900: visible on the near-black background */
   .dark .pubcard:hover { box-shadow: 0 34px 64px -24px rgba(109,40,217,.6); }
   .pubcard-media { display: block; aspect-ratio: 16 / 10; overflow: hidden; }
-  .pubcard-media { background: #fff; }   /* wide figures (e.g. RELIC) are letterboxed on white instead of cropped */
-  .pubcard-media img { width: 100%; height: 100%; object-fit: contain; display: block; }
-  .pubcard-media--wide img { padding-inline: 4%; box-sizing: border-box; }   /* very wide figures: a little side margin like the other cards */
+  .pubcard-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  /* very wide figures (e.g. RELIC): letterboxed on white instead of cropped, with a little side margin like the other cards */
+  .pubcard-media--wide { background: #fff; }
+  .pubcard-media--wide img { object-fit: contain; padding-inline: 4%; box-sizing: border-box; }
   .pubcard-placeholder { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
     padding: 1rem; text-align: center; font-style: italic; color: rgba(255,255,255,.85);
     background: radial-gradient(120% 120% at 80% 0%, #3b5b8c 0%, #1b2a45 55%, #0e1626 100%); }
