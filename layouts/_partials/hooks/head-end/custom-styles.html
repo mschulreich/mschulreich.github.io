@@ -500,7 +500,9 @@
   #about .about-cv .border-secondary-500, #about .about-cv .border-primary-500 { border-color: var(--link) !important; }
   /* timeline line and marker glow in the same tone as the markers (HugoBlox used a fixed 500→400 gradient) */
   #about .about-cv .w-0\.5[class*="from-"] { background-image: linear-gradient(to bottom, var(--link) 0%, var(--link) calc(100% - 4.5rem), transparent 100%) !important; } /* fades out below the last marker */
-  #about .about-cv .blur-md { background-color: color-mix(in srgb, var(--link) 30%, transparent) !important; }
+  /* timeline bullet glow: box-shadow instead of filter: blur(), which leaves rendering artifacts (esp. Safari, while scrolling/hovering) */
+  #about .about-cv .blur-md { filter: none !important; background: transparent !important; box-shadow: 0 0 24px 0 color-mix(in srgb, var(--link) 30%, transparent); transition: box-shadow .3s !important; }
+  #about .about-cv .group:hover .blur-md { box-shadow: 0 0 24px 0 color-mix(in srgb, var(--link) 50%, transparent); }
   html.dark #about .about-cv .w-8.h-8.border-2 { background-color: var(--hb-color-background, #0d1117) !important; } /* was grey */
   .page-body .prose { --tw-prose-body: currentColor; --tw-prose-headings: currentColor; --tw-prose-bold: currentColor; color: inherit; }
   /* buttons (outline pills): fill with the accent violet on hover, like all other hover states */
