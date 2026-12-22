@@ -21,9 +21,10 @@
       {{ $pub := .Params.publication | default dict }}
       {{ $img := (.Resources.GetMatch "featured.*") }}
       <article class="pubcard">
-        <a class="pubcard-media" href="{{ .RelPermalink }}" tabindex="-1" aria-hidden="true">
+        {{ $wide := false }}{{ with $img }}{{ $wide = gt (div (float .Width) .Height) 1.9 }}{{ end }}
+        <a class="pubcard-media{{ if $wide }} pubcard-media--wide{{ end }}" href="{{ .RelPermalink }}" tabindex="-1" aria-hidden="true">
           {{ with $img }}
-            {{ $i := .Fill "1200x750 Center webp q82" }}
+            {{ $i := .Fit "1200x750 webp q82" }}{{/* not cropped: wide figures are letterboxed on white by the CSS */}}
             <img src="{{ $i.RelPermalink }}" width="{{ $i.Width }}" height="{{ $i.Height }}" alt="" loading="lazy">
           {{ else }}
             <span class="pubcard-placeholder">{{ $pub.name }}</span>
