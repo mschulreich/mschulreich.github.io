@@ -287,6 +287,9 @@
   @media (min-width: 768px) { .proj-card { grid-template-columns: minmax(0, 22rem) 1fr; gap: 3rem; } }
   .proj-media img { width: 100%; height: auto; display: block; border-radius: 1.25rem; box-shadow: 0 24px 50px -24px rgba(40, 10, 90, .65); }
   .dark .proj-media img { box-shadow: 0 24px 50px -24px rgba(76,29,149,.75); }   /* dark mode: same violet as the other images */
+  .proj-media img { transition: transform .2s, box-shadow .2s; }   /* links to the project page: lifts on hover like the other clickable images */
+  .proj-media:hover img { transform: translateY(-2px); box-shadow: 0 30px 56px -24px rgba(40,10,90,.75); }
+  .dark .proj-media:hover img { box-shadow: 0 30px 56px -24px rgba(109,40,217,.6); }
   .proj-meta { margin: 0 0 .4rem; font-size: .8rem; letter-spacing: .04em; text-transform: uppercase; opacity: .65; }
   .proj-title { margin: 0; font-size: 2rem; font-weight: 700; line-height: 1.1; }
   .proj-subtitle { margin: .3rem 0 1rem; font-size: 1.15rem; font-style: italic; opacity: .85; }
@@ -442,8 +445,11 @@
   .dark .prj-dp-preview img { box-shadow: 0 16px 32px -18px rgba(76,29,149,.75); }
   .dark .prj-dp-preview:hover img { box-shadow: 0 22px 40px -18px rgba(109,40,217,.6); }
   /* software logos (e.g. RELIC): shadow follows the image's own squircle corners, which border-radius can't match */
-  .prj-component > .prj-component-logo { filter: drop-shadow(0 10px 12px rgba(0,0,0,.28)); }
-  .dark .prj-component > .prj-component-logo { filter: drop-shadow(0 10px 12px rgba(76,29,149,.6)); }
+  .prj-component > .prj-component-logo, .prj-sw-logo > .prj-component-logo { filter: drop-shadow(0 10px 12px rgba(0,0,0,.28)); transition: transform .2s, filter .2s; }
+  .dark .prj-component > .prj-component-logo, .dark .prj-sw-logo > .prj-component-logo { filter: drop-shadow(0 10px 12px rgba(76,29,149,.6)); }
+  .prj-sw-logo { display: block; max-width: 14rem; }   /* clickable logo (to GitHub): lifts like the 3D preview */
+  .prj-sw-logo:hover > .prj-component-logo { transform: translateY(-2px); filter: drop-shadow(0 14px 16px rgba(0,0,0,.34)); }
+  .dark .prj-sw-logo:hover > .prj-component-logo { filter: drop-shadow(0 14px 16px rgba(109,40,217,.55)); }
   @media (min-width: 900px) { .prj-component--nologo { grid-template-columns: 1fr; } } /* entries without a logo use the full width */
   .prj-eyebrow-dark { margin: 0 0 .3rem; font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; opacity: .65; }
   .prj-component-title { margin: 0 0 .2rem; font-size: 1.25rem; font-weight: 700; line-height: 1.3; }

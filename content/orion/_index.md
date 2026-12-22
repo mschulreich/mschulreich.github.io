@@ -78,7 +78,7 @@ sections:
             The code will be released on GitHub together with the first RELIC paper.
           links:
             - text: GitHub
-              url: https://github.com/mschulreich
+              url: https://github.com/mschulreich/relic
 
       # data products and visualizations (listed under "Project outputs" after Software)
       data_products:

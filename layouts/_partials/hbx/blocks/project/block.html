@@ -98,8 +98,11 @@
       {{ range . }}
         {{ $logo := "" }}{{ with .logo }}{{ $logo = resources.Get (printf "media/%s" .) }}{{ end }}
         <div class="prj-component{{ if not $logo }} prj-component--nologo{{ end }}">
+          {{ $href := "" }}{{ with .links }}{{ $href = (index . 0).url }}{{ end }}{{/* logo links to the first link (e.g. GitHub) */}}
           {{ with $logo }}{{ $i := .Resize "500x webp q88" }}
+            {{ if $href }}<a class="prj-sw-logo" href="{{ $href }}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">{{ end }}
             <img class="prj-component-logo" src="{{ $i.RelPermalink }}" width="{{ $i.Width }}" height="{{ $i.Height }}" alt="">
+            {{ if $href }}</a>{{ end }}
           {{ end }}
           <div>
             {{ with .eyebrow }}<p class="prj-eyebrow-dark">{{ . }}</p>{{ end }}
