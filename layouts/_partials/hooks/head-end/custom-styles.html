@@ -102,9 +102,14 @@
 
   /* dropdown: same frosted glass as the scrolled navbar */
   .nav-dropdown-list {
-    background-color: color-mix(in srgb, var(--hb-color-header-bg) 72%, transparent) !important; /* same as the navbar */
+    background-color: color-mix(in srgb, var(--hb-color-header-bg) 94%, transparent) !important; /* nearly opaque: the blur does not reach through the bar, so page text showed through */
     -webkit-backdrop-filter: saturate(180%) blur(16px); backdrop-filter: saturate(180%) blur(16px);
     border: 1px solid rgba(127,127,127,.18);
+  }
+  /* desktop: the dropdown hangs directly below the bar (it overlapped it by 8 px) */
+  @media (min-width: 1024px) {
+    #nav-menu .nav-dropdown-list { top: calc(100% + .5rem) !important; border-top-left-radius: 0 !important; border-top-right-radius: 0 !important; border-top-color: transparent !important; }
+    #nav-menu .nav-dropdown-list::before { content: ""; position: absolute; left: 0; right: 0; top: calc(-.5rem - 1px); height: calc(.5rem + 1px); } /* invisible bridge: stays open while moving down */
   }
   /* burger menu (< lg): the submenus sit inside the already frosted panel, so a second
      frosted box looks opaque; use a faint tint instead */
