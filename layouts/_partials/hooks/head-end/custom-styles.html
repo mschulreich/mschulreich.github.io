@@ -110,11 +110,11 @@
   }
   /* burger icon drawn in CSS (instead of the theme's two SVGs) so it can morph into the X:
      opening: the three bars meet, then turn into the X; closing: the reverse (0.3 s in total) */
-  #site-header label[for=nav-toggle] { position: relative; width: 24px; height: 24px; box-sizing: border-box; padding-block: 10.8px;
+  #site-header label[for=nav-toggle] { position: relative; width: 24px; height: 24px; box-sizing: border-box; padding: 11px 2px;   /* bars 20 × 2 px (were 24 × 2.4) */
     background-color: currentColor; background-clip: content-box; transition: color .15s, background-color 0s .15s; }   /* middle bar = content box (follows the colour transition, unlike a gradient) */
   #site-header label[for=nav-toggle] > svg { display: none !important; }
   #site-header label[for=nav-toggle]::before, #site-header label[for=nav-toggle]::after {
-    content: ""; position: absolute; left: 0; top: calc(50% - 1.2px); width: 24px; height: 2.4px; background: currentColor;
+    content: ""; position: absolute; left: 2px; top: calc(50% - 1px); width: 20px; height: 2px; border-radius: 1px; background: currentColor;
     transition: transform .15s ease, translate .15s ease .15s; }
   #site-header label[for=nav-toggle]::before { translate: 0 -7.2px; }
   #site-header label[for=nav-toggle]::after { translate: 0 7.2px; }
@@ -125,7 +125,7 @@
   #site-header:has(#nav-toggle:checked) label[for=nav-toggle]::after { transform: rotate(-45deg) scaleX(1.2); }
   /* moon/sun toggle: at rest the theme's own icons; while switching, an animated icon (header-scroll.html):
      moon → full moon (shadow slides off) → sun disc, rays appear clockwise; back: rays go anticlockwise, shadow slides in */
-  #site-header .theme-toggle.mm-ready { display: grid !important; margin-top: 0 !important; translate: 0 -2px; }
+  #site-header .theme-toggle.mm-ready { display: grid !important; margin-top: 0 !important; translate: 0 .3px; }   /* moon/sun centred in the bar (the theme had them 2.3 px too high) */
   #site-header .theme-toggle.mm-ready > svg { grid-area: 1 / 1; justify-self: end; }
   #site-header .theme-toggle.mm-ready #sun { display: none !important; }
   #site-header .theme-toggle.mm-ready #moon { display: none !important; }
