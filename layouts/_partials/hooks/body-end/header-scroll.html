@@ -52,9 +52,8 @@
   document.querySelectorAll('.theme-toggle').forEach(function (b) {
     b.insertAdjacentHTML('beforeend', svg); b.classList.add('mm-ready');
     var t, off = function (ms) { clearTimeout(t); t = setTimeout(function () { b.classList.remove('mm-anim'); }, ms); };
-    /* show the animated icon before the mode flips (click comes after pointerdown), so its transitions run */
-    b.addEventListener('pointerdown', function () { b.classList.add('mm-anim'); void b.offsetWidth; off(1500); });
-    document.addEventListener('hbThemeChange', function () { if (b.classList.contains('mm-anim')) off(600); });
+    /* on every switch (mouse, touch or keyboard): show the animated icon for the length of the animation */
+    document.addEventListener('hbThemeChange', function () { b.classList.add('mm-anim'); off(600); });
   });
 })();
 </script>

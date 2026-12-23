@@ -130,7 +130,7 @@
   #site-header .theme-toggle.mm-ready #sun { display: none !important; }
   #site-header .theme-toggle.mm-ready #moon { display: none !important; }
   html:not(.dark) #site-header .theme-toggle.mm-ready:not(.mm-anim) #moon { display: block !important; }
-  html:not(.dark) #site-header .theme-toggle.mm-ready:not(.mm-anim) .mm-icon { display: none; }
+  html:not(.dark) #site-header .theme-toggle.mm-ready:not(.mm-anim) .mm-icon { visibility: hidden; }   /* hidden but rendered: its transitions are always ready */
   #site-header .theme-toggle .mm-icon { display: block; overflow: visible; }
   @media (min-width: 1024px) {
     #site-header .theme-toggle .mm-icon { margin-right: -4.5px; transition: margin .3s ease; }   /* same spots as the theme's moon (-4.5) and sun (-3) */
