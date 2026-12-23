@@ -64,7 +64,7 @@ sections:
           logo: projects/orion-logo.jpg
           text: Which supernovae shaped the Sun's cosmic neighborhood — the Local Bubble and the superbubbles around it — and when did their debris reach the Earth? ORION combines 3D magnetohydrodynamic simulations of interacting superbubbles with supernova histories reconstructed from *Gaia* data of nearby young star clusters to explain the live radionuclides found on Earth and the Moon.
           # shown from the RELIC submission on (needs a rebuild after that date)
-          text_extra: The open-source framework RELIC reconstructs the underlying supernova histories.
+          text_extra: These histories are computed with RELIC, the project's open-source framework.
           text_extra_date: 2027-02-01
           link: orion/
           link_text: Project page
