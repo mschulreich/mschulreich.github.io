@@ -15,11 +15,15 @@
 <script>
   (function () {
     document.querySelectorAll('#nav-menu > li.nav-dropdown').forEach(function (li) {
+      var top = li.querySelector(':scope > .nav-link');
       li.querySelectorAll('.nav-dropdown-link').forEach(function (a) {
-        a.addEventListener('click', function () { li.classList.add('dd-closed'); a.blur(); });
+        a.addEventListener('click', function () {
+          li.classList.add('dd-closed'); a.blur();
+          li.classList.remove('active');   /* opened by a click/tap (theme): close that too, arrow back down */
+          if (top) top.setAttribute('aria-expanded', 'false');
+        });
       });
       li.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') li.classList.remove('dd-closed'); });
-      var top = li.querySelector(':scope > .nav-link');
       if (top) top.addEventListener('pointerdown', function () { li.classList.remove('dd-closed'); });
     });
     /* burger menu (phones, tablets in portrait): close it after choosing an entry. Links to sections
