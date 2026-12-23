@@ -113,6 +113,7 @@
     #nav-menu .nav-dropdown-list { padding-block: .5rem !important; }
     #nav-menu .nav-dropdown-item { margin: 0 !important; }
     #nav-menu .nav-dropdown-link { padding-block: .4rem !important; line-height: 1.4 !important; }
+    #nav-menu > li.nav-dropdown.dd-closed .nav-dropdown-list { visibility: hidden !important; opacity: 0 !important; }   /* closed after choosing an entry (header-scroll.html) */
     #nav-menu .nav-dropdown-list::before { content: ""; position: absolute; left: 0; right: 0; top: calc(-.5rem - 1px); height: calc(.5rem + 1px); } /* invisible bridge: stays open while moving down */
   }
   /* burger menu (< lg): the submenus sit inside the already frosted panel, so a second

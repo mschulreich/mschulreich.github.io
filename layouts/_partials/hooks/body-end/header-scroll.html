@@ -8,3 +8,27 @@
     window.addEventListener('scroll', update, { passive: true });
   })();
 </script>
+
+{{/* Menus: close after choosing an entry (desktop dropdowns and the burger menu). On touch screens the tapped menu item keeps
+     its hover state, so the dropdown stayed open after jumping to e.g. #outreach. Reopens on the
+     next tap of the menu item or when the mouse leaves and comes back. */}}
+<script>
+  (function () {
+    document.querySelectorAll('#nav-menu > li.nav-dropdown').forEach(function (li) {
+      li.querySelectorAll('.nav-dropdown-link').forEach(function (a) {
+        a.addEventListener('click', function () { li.classList.add('dd-closed'); a.blur(); });
+      });
+      li.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') li.classList.remove('dd-closed'); });
+      var top = li.querySelector(':scope > .nav-link');
+      if (top) top.addEventListener('pointerdown', function () { li.classList.remove('dd-closed'); });
+    });
+    /* burger menu (phones, tablets in portrait): close it after choosing an entry. Links to sections
+       of the same page (e.g. /#outreach) do not load a new page, so it stayed open over the content. */
+    var toggle = document.getElementById('nav-toggle');
+    document.querySelectorAll('#nav-menu a[href]').forEach(function (a) {
+      a.addEventListener('click', function () {
+        if (toggle && toggle.checked) { toggle.checked = false; toggle.dispatchEvent(new Event('change', { bubbles: true })); }
+      });
+    });
+  })();
+</script>
