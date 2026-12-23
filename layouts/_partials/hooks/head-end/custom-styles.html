@@ -56,21 +56,23 @@
   }
   /* menu text has the same colour as the logo (header foreground: near-black / near-white,
      white over the splash); hover = the accent violet of the current mode, like title links */
-  #site-header .nav-link, #site-header .nav-dropdown-link, #site-header div:has(> .theme-toggle) {
+  #site-header .nav-link, #site-header .nav-dropdown-link, #site-header div:has(> .theme-toggle), #site-header label[for=nav-toggle] {
     color: #24292f !important; transition: color .15s; }
-  html.dark #site-header .nav-link, html.dark #site-header .nav-dropdown-link, html.dark #site-header div:has(> .theme-toggle) { color: #f0f6fc !important; }
+  html.dark #site-header .nav-link, html.dark #site-header .nav-dropdown-link, html.dark #site-header div:has(> .theme-toggle), html.dark #site-header label[for=nav-toggle] { color: #f0f6fc !important; }
   /* hover colours only on devices with a real pointer: on touch screens :hover sticks after a tap */
   @media (hover: hover) {
-  #site-header .nav-link:hover, #site-header .nav-dropdown-link:hover, #site-header div:has(> .theme-toggle):hover { color: var(--link) !important; }
-  html.dark #site-header .nav-link:hover, html.dark #site-header .nav-dropdown-link:hover, html.dark #site-header div:has(> .theme-toggle):hover { color: var(--link) !important; }
+  #site-header .nav-link:hover, #site-header .nav-dropdown-link:hover, #site-header div:has(> .theme-toggle):hover, #site-header label[for=nav-toggle]:hover { color: var(--link) !important; }
+  html.dark #site-header .nav-link:hover, html.dark #site-header .nav-dropdown-link:hover, html.dark #site-header div:has(> .theme-toggle):hover, html.dark #site-header label[for=nav-toggle]:hover { color: var(--link) !important; }
   }
   /* transparent header over the splash: white, like the logo there */
   body:has(#splash) .page-header:not(.is-scrolled) #site-header:not(:has(#nav-toggle:checked)) .nav-link,
-  body:has(#splash) .page-header:not(.is-scrolled) #site-header:not(:has(#nav-toggle:checked)) div:has(> .theme-toggle) { color: #fff !important; }
+  body:has(#splash) .page-header:not(.is-scrolled) #site-header:not(:has(#nav-toggle:checked)) div:has(> .theme-toggle),
+  body:has(#splash) .page-header:not(.is-scrolled) #site-header:not(:has(#nav-toggle:checked)) label[for=nav-toggle] { color: #fff !important; }
   /* over the dark photo: the light (dark-mode) violet stays readable in both modes */
   @media (hover: hover) {
   body:has(#splash) .page-header:not(.is-scrolled) #site-header:not(:has(#nav-toggle:checked)) .nav-link:hover,
-  body:has(#splash) .page-header:not(.is-scrolled) #site-header:not(:has(#nav-toggle:checked)) div:has(> .theme-toggle):hover { color: var(--color-primary-400) !important; }
+  body:has(#splash) .page-header:not(.is-scrolled) #site-header:not(:has(#nav-toggle:checked)) div:has(> .theme-toggle):hover,
+  body:has(#splash) .page-header:not(.is-scrolled) #site-header:not(:has(#nav-toggle:checked)) label[for=nav-toggle]:hover { color: var(--color-primary-400) !important; }
   }
 
   /* dark-mode toggle: same colours as the menu links, flush with the right content edge */
@@ -106,6 +108,40 @@
     -webkit-backdrop-filter: saturate(180%) blur(16px); backdrop-filter: saturate(180%) blur(16px);
     border: 1px solid rgba(127,127,127,.18);
   }
+  /* burger icon drawn in CSS (instead of the theme's two SVGs) so it can morph into the X:
+     opening: the three bars meet, then turn into the X; closing: the reverse (0.3 s in total) */
+  #site-header label[for=nav-toggle] { position: relative; width: 24px; height: 24px; box-sizing: border-box; padding-block: 10.8px;
+    background-color: currentColor; background-clip: content-box; transition: color .15s, background-color 0s .15s; }   /* middle bar = content box (follows the colour transition, unlike a gradient) */
+  #site-header label[for=nav-toggle] > svg { display: none !important; }
+  #site-header label[for=nav-toggle]::before, #site-header label[for=nav-toggle]::after {
+    content: ""; position: absolute; left: 0; top: calc(50% - 1.2px); width: 24px; height: 2.4px; background: currentColor;
+    transition: transform .15s ease, translate .15s ease .15s; }
+  #site-header label[for=nav-toggle]::before { translate: 0 -7.2px; }
+  #site-header label[for=nav-toggle]::after { translate: 0 7.2px; }
+  #site-header:has(#nav-toggle:checked) label[for=nav-toggle] { background-color: transparent; }
+  #site-header:has(#nav-toggle:checked) label[for=nav-toggle]::before,
+  #site-header:has(#nav-toggle:checked) label[for=nav-toggle]::after { translate: 0 0; transition: translate .15s ease, transform .15s ease .15s; }
+  #site-header:has(#nav-toggle:checked) label[for=nav-toggle]::before { transform: rotate(45deg) scaleX(1.2); }
+  #site-header:has(#nav-toggle:checked) label[for=nav-toggle]::after { transform: rotate(-45deg) scaleX(1.2); }
+  /* moon/sun toggle: at rest the theme's own icons; while switching, an animated icon (header-scroll.html):
+     moon → full moon (shadow slides off) → sun disc, rays appear clockwise; back: rays go anticlockwise, shadow slides in */
+  #site-header .theme-toggle.mm-ready { display: grid !important; margin-top: 0 !important; translate: 0 -2px; }
+  #site-header .theme-toggle.mm-ready > svg { grid-area: 1 / 1; justify-self: end; }
+  #site-header .theme-toggle.mm-ready #sun { display: none !important; }
+  #site-header .theme-toggle.mm-ready #moon { display: none !important; }
+  html:not(.dark) #site-header .theme-toggle.mm-ready:not(.mm-anim) #moon { display: block !important; }
+  html:not(.dark) #site-header .theme-toggle.mm-ready:not(.mm-anim) .mm-icon { display: none; }
+  #site-header .theme-toggle .mm-icon { display: block; overflow: visible; }
+  @media (min-width: 1024px) {
+    #site-header .theme-toggle .mm-icon { margin-right: -4.5px; transition: margin .3s ease; }   /* same spots as the theme's moon (-4.5) and sun (-3) */
+    html.dark #site-header .theme-toggle .mm-icon { margin-right: -3px; }
+  }
+  .mm-icon .mm-shadow { transform: translate(0, 0); transition: transform .2s ease .25s; }
+  .mm-icon .mm-body { transform-origin: 12px 12px; transform: scale(1); transition: transform .15s ease .15s, stroke-width .15s ease .15s; }
+  .mm-icon .mm-ray { opacity: 0; transform-origin: 12px 12px; transform: scale(.6); transition: opacity .1s ease calc((7 - var(--i)) * 25ms), transform .1s ease calc((7 - var(--i)) * 25ms); }
+  html.dark .mm-icon .mm-shadow { transform: translate(9px, -9px); transition: transform .2s ease; }
+  html.dark .mm-icon .mm-body { transform: scale(.5556); stroke-width: 3.6; transition: transform .15s ease .12s, stroke-width .15s ease .12s; }   /* r 9 → 5, stroke stays 2 */
+  html.dark .mm-icon .mm-ray { opacity: 1; transform: scale(1); transition: opacity .12s ease calc(.22s + var(--i) * 30ms), transform .12s ease calc(.22s + var(--i) * 30ms); }
   /* dropdown arrows point up while the submenu is open (click/tap: aria-expanded; desktop mouse: hover) */
   #nav-menu > li.nav-dropdown > .nav-link svg { transition: transform .2s ease; }
   #nav-menu > li.nav-dropdown > .nav-link[aria-expanded="true"] svg { transform: rotate(180deg); }

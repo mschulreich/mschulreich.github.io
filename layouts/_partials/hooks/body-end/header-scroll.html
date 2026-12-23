@@ -36,3 +36,25 @@
     });
   })();
 </script>
+
+{{/* Moon/sun toggle animation (styles in custom-styles.html): adds an animated icon that is shown only
+     while switching; at rest the theme's own moon and sun are shown. */}}
+<script>
+(function () {
+  var rays = [[12,1,12,3],[18.36,5.64,19.78,4.22],[21,12,23,12],[18.36,18.36,19.78,19.78],[12,21,12,23],[4.22,19.78,5.64,18.36],[1,12,3,12],[4.22,4.22,5.64,5.64]]; /* clockwise from the top */
+  var svg = '<svg class="mm-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+    + '<defs><mask id="mm-mask" maskUnits="userSpaceOnUse" x="-12" y="-12" width="48" height="48"><rect x="-12" y="-12" width="48" height="48" fill="#fff" stroke="none"/><circle class="mm-shadow" cx="16.84" cy="7.16" r="7" fill="#000" stroke="none"/></mask>'
+    + '<clipPath id="mm-clip"><circle cx="12" cy="12" r="9.5"/></clipPath></defs>'
+    + '<circle class="mm-body" cx="12" cy="12" r="9" mask="url(#mm-mask)"/>'
+    + '<g clip-path="url(#mm-clip)"><circle class="mm-shadow" cx="16.84" cy="7.16" r="7"/></g>'
+    + rays.map(function (r, i) { return '<line class="mm-ray" style="--i:' + i + '" x1="' + r[0] + '" y1="' + r[1] + '" x2="' + r[2] + '" y2="' + r[3] + '"/>'; }).join('')
+    + '</svg>';
+  document.querySelectorAll('.theme-toggle').forEach(function (b) {
+    b.insertAdjacentHTML('beforeend', svg); b.classList.add('mm-ready');
+    var t, off = function (ms) { clearTimeout(t); t = setTimeout(function () { b.classList.remove('mm-anim'); }, ms); };
+    /* show the animated icon before the mode flips (click comes after pointerdown), so its transitions run */
+    b.addEventListener('pointerdown', function () { b.classList.add('mm-anim'); void b.offsetWidth; off(1500); });
+    document.addEventListener('hbThemeChange', function () { if (b.classList.contains('mm-anim')) off(600); });
+  });
+})();
+</script>
