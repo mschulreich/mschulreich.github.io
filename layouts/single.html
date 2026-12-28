@@ -289,7 +289,7 @@
           <div class="font-bold text-2xl">{{ i18n "status" | default "Status" }}</div>
           <div class="flex flex-wrap gap-2">
             {{ range . }}
-            <span class="talk-badge talk-badge--invited">{{ if eq . (i18n "open_access") }}{{ with index site.Data.icons.academicons.icons "open-access" }}<svg class="oa-lock" viewBox="0 0 {{ .width }} 512" aria-hidden="true">{{ .body | safeHTML }}</svg>{{ end }}{{ end }}{{ . }}</span>
+            <span class="talk-badge talk-badge--invited">{{ if eq . (i18n "open_access") }}{{ with index hugo.Data.icons.academicons.icons "open-access" }}<svg class="oa-lock" viewBox="0 0 {{ .width }} 512" aria-hidden="true">{{ .body | safeHTML }}</svg>{{ end }}{{ end }}{{ . }}</span>
             {{ end }}
           </div>
         {{ end }}
