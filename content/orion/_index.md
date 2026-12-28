@@ -79,6 +79,8 @@ sections:
           links:
             - text: GitHub
               url: https://github.com/mschulreich/relic
+            - text: Zenodo
+              url: https://doi.org/10.5281/zenodo.25184276
 
       # data products and visualizations (listed under "Project outputs" after Software)
       data_products:
