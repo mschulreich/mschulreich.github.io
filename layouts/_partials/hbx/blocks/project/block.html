@@ -109,7 +109,8 @@
             <h4 class="prj-component-title">{{ .name }}</h4>
             {{ with .longname }}<p class="prj-component-long">{{ . }}</p>{{ end }}
             <div class="prj-prose">{{ .text | $page.RenderString }}</div>
-            {{ with .links }}<p class="prj-links prj-links--dark">{{ range . }}<a href="{{ .url }}" target="_blank" rel="noopener">{{ .text }}</a>{{ end }}</p>{{ end }}
+            {{/* icon per link: `icon:` if given, else GitHub/Zenodo logo from the URL */}}
+            {{ with .links }}<p class="prj-links prj-links--dark">{{ range . }}{{ $ic := .icon }}{{ if not $ic }}{{ if strings.Contains .url "github.com" }}{{ $ic = "brands/github" }}{{ else if strings.Contains .url "zenodo" }}{{ $ic = "academicons/zenodo" }}{{ end }}{{ end }}<a href="{{ .url }}" target="_blank" rel="noopener">{{ with $ic }}{{ partial "functions/get_icon" (dict "name" . "attributes" "class='prj-link-icon'") }}{{ end }}{{ .text }}</a>{{ end }}</p>{{ end }}
           </div>
         </div>
       {{ end }}
@@ -134,7 +135,7 @@
           <div>
             <h4 class="prj-component-title">{{ $name | markdownify }}</h4>
             {{ with $desc }}<div class="prj-prose"><p>{{ . | markdownify }}</p></div>{{ end }}
-            {{ with $url }}<p class="prj-links prj-links--dark"><a href="{{ . }}"{{ $tgt | safeHTMLAttr }}>{{ $d.link_text | default "View" }}</a></p>{{ end }}
+            {{ with $url }}<p class="prj-links prj-links--dark"><a href="{{ . }}"{{ $tgt | safeHTMLAttr }}>{{ partial "functions/get_icon" (dict "name" ($d.icon | default "hero/cube") "attributes" "class='prj-link-icon'") }}{{ $d.link_text | default "View" }}</a></p>{{ end }}
           </div>
         </div>
       {{ end }}

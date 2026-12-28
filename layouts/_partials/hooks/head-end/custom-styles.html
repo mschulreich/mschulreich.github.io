@@ -447,6 +447,9 @@
     -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); background: rgba(255,255,255,.08); }
   .prj-links a:hover { background: #fff; color: #1c0c44; }
   .prj-links--dark a { color: var(--link); border-color: currentColor; background: transparent; } /* violet outline pills, like "All talks" */
+  .prj-links--dark a { display: inline-flex; align-items: center; gap: .45em; }   /* icon + label (GitHub, Zenodo, View in 3D) */
+  .prj-link-icon { height: 1.15em; width: auto; flex: none; }
+  #splash a[aria-label=ResearchGate] svg { translate: 3px 0; }   /* the RG glyph sits 3 px left of centre in its box */
   .prj-body { padding-block: 1rem 4rem; }
   .prj-section { padding-top: 3rem; }   /* banner -> first heading: 64 px */
   .prj-section + .prj-section:not(.prj-funding) { padding-top: 4rem; } /* between sections: 64 px as on all other pages */
