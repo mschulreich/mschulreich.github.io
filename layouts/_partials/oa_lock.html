@@ -1,0 +1,6 @@
+{{- /* Orange open access lock for publications with `open_access: true` (used by title_oa.html). */ -}}
+{{- if eq .Params.open_access true -}}
+  {{- with index hugo.Data.icons.academicons.icons "open-access" -}}
+    <svg class="oa-mark" viewBox="0 0 {{ .width }} 512" role="img" aria-label="Open access"><title>Open access</title>{{ .body | safeHTML }}</svg>
+  {{- end -}}
+{{- end -}}

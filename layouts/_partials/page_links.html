@@ -11,13 +11,14 @@
 {{ range $page.Params.links }}{{ if ne .label "SciX" }}{{ $extraUrls = $extraUrls | append .url }}{{ end }}{{ end }}
 {{ $front := slice }}{{ $back := slice }}
 {{ range $built }}{{ if in $extraUrls .url }}{{ $back = $back | append . }}{{ else }}{{ $front = $front | append . }}{{ end }}{{ end }}
-{{/* Override: order DOI · arXiv · SciX · Cite (the paper first, the BibTeX copy last) */}}
-{{ $ranked := slice }}
-{{ range $r := slice "btn_doi" "btn_preprint" "SciX" "bibtex" }}
+{{/* Override: order DOI · arXiv · SciX · [other links, e.g. 3D scene] · Cite (Cite always last) */}}
+{{ $ranked := slice }}{{ $cite := slice }}
+{{ range $r := slice "btn_doi" "btn_preprint" "SciX" }}
   {{ range $front }}{{ if or (eq .labelKey $r) (eq .label $r) (eq .type $r) }}{{ $ranked = $ranked | append . }}{{ end }}{{ end }}
 {{ end }}
-{{ range $front }}{{ if not (in $ranked .) }}{{ $ranked = $ranked | append . }}{{ end }}{{ end }}
-{{ $built = $ranked | append $back }}
+{{ range $front }}{{ if or (eq .labelKey "bibtex") (eq .label "bibtex") (eq .type "bibtex") (eq .labelKey "btn_cite") }}{{ $cite = $cite | append . }}{{ end }}{{ end }}
+{{ range $front }}{{ if and (not (in $ranked .)) (not (in $cite .)) }}{{ $ranked = $ranked | append . }}{{ end }}{{ end }}
+{{ $built = $ranked | append $back | append $cite }}
 
 {{ $ctx := cond $is_list "list" "page" }}
 

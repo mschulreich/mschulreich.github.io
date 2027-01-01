@@ -4,7 +4,7 @@
 {{ $pub := partial "functions/resolve_publication.html" $p }}
 {{ $year := (time ($p.Params.event_start | default $p.Date)).Format "2006" }}
 <li class="pub-item">
-  <p class="pub-title"><a class="cite-title" href="{{ $p.RelPermalink }}">{{ ($p.Params.title_html | default $p.Title) | safeHTML }}</a></p>
+  <p class="pub-title"><a class="cite-title" href="{{ $p.RelPermalink }}">{{ partial "title_oa.html" $p }}</a></p>
   <p class="pub-authors">{{ partial "page_metadata_authors" $p }}</p>
   {{/* year after the venue; not for submitted manuscripts ("…, submitted" says enough) */}}
   {{ $submitted := in ($p.Params.publication_types | default slice) "manuscript" }}

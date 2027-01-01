@@ -1,0 +1,14 @@
+{{- /* Publication title (title_html or Title), with the open access lock after it if `open_access: true`.
+       The last word and the lock are kept together (no line break between them). */ -}}
+{{- $t := .Params.title_html | default .Title -}}
+{{- $lock := partial "oa_lock.html" . | strings.TrimSpace -}}
+{{- $out := $t -}}
+{{- if $lock -}}
+  {{- $m := findRESubmatch `^([\s\S]*\s)(\S+)$` $t 1 -}}
+  {{- if $m -}}
+    {{- $out = printf `%s<span class="oa-keep">%s%s</span>` (index (index $m 0) 1) (index (index $m 0) 2) $lock -}}
+  {{- else -}}
+    {{- $out = printf `<span class="oa-keep">%s%s</span>` $t $lock -}}
+  {{- end -}}
+{{- end -}}
+{{- return ($out | safeHTML) -}}

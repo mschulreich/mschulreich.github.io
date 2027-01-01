@@ -32,7 +32,7 @@
         </a>
         <div class="pubcard-body">
           <p class="pubcard-venue">{{ $pub.name }} · {{ .Date.Format "2006" }}</p>
-          <h3 class="pubcard-title"><a href="{{ .RelPermalink }}">{{ (.Params.title_html | default .Title) | safeHTML }}</a></h3>
+          <h3 class="pubcard-title"><a href="{{ .RelPermalink }}">{{ partial "title_oa.html" . }}</a></h3>
           <p class="pubcard-authors">
             {{- $authors := .Params.authors | default slice -}}
             {{- $n := len $authors -}}
