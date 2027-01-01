@@ -659,7 +659,7 @@
     main.pub-page { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 26rem); column-gap: 4rem;
                     grid-template-rows: auto auto auto auto 1fr; align-items: start; }
     main.pub-page > * { grid-column: 1 / -1; }
-    main.pub-page > h1 { grid-row: 1; max-width: 60rem; }
+    main.pub-page > h1 { grid-row: 1; max-width: none; }   /* full width, like the author line and the grid below */
     main.pub-page:not(.scene-page) > div:nth-of-type(1) { grid-row: 2; }    /* date, authors, links (3D scene page: none, keeps its order) */
     main.pub-page .pub-meta { display: contents; }
     main.pub-page .pub-abstract { grid-column: 1; grid-row: 4 / 6; max-width: 48rem; }
